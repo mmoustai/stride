@@ -1,0 +1,45 @@
+---
+# To see all configurable options, visit https://github.com/autopilot3/helm-charts/blob/master/charts/ap3/values.yaml, or run these configuration commands:
+#
+# $ helm repo add --username <github username> --password <github personal access token> autopilot 'https://raw.githubusercontent.com/autopilot3/helm-charts/release/'
+# $ helm repo update
+# $ helm inspect values autopilot/ap3
+
+application:
+  subdomains:
+  - reference-api
+
+deployment:
+  enabled: true
+  probes:
+    liveness:
+      httpGet:
+        path: /liveness-check
+        port: 8086
+    readiness:
+      httpGet:
+        path: /readiness-check
+        port: 8086
+  replicas:
+    prod: 2
+    stg: 1
+
+ingress:
+  enabled: true
+
+resources:
+  prod: &id001
+    limits:
+      cpu: 1000m
+      memory: 1024Mi
+    requests:
+      cpu: 20m
+      memory: 35Mi
+  stg: *id001
+
+service:
+  enabled: true
+  ports:
+  - name: http
+    port: 8086
+    protocol: TCP

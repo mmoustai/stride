@@ -1,0 +1,12 @@
+---
+# package and output are equivalent to these arguments in the go-build command
+# go build -o {output} {package}
+- package: cmd/main.go
+  output: main
+  subenv: false # boolean. `true` if the function can run in a sub-environment
+  deploy: kubernetes # where to deploy. `lambda` or `kubernetes`.
+  #schema_update: true # uncomment this part while modifying that file
+ # lambda_timeout: 120 # defaults to 240 seconds if not set. max 15 minutes (900 seconds). only applies to lambda deployments
+  # extra_prod_envs:
+    # - auprod
+    # - euprod

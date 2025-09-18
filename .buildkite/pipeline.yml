@@ -1,0 +1,23 @@
+env:
+  AP3_API_NAME: v3-reference-api
+  AP3_SERVICE: reference
+  #GI_SUITE: ap3-reference-ui
+  VERSION: ${VERSION:-master}
+
+steps:
+  - label: ":buildkite: Generate Buildkite Steps"
+    command: bksg -c golang-backend -v "$VERSION"
+    retry:
+      automatic: true
+    plugins:
+      - thedyrt/skip-checkout#v0.1.1: ~
+
+## replace with these lines if this project is for updating other projects
+# env:
+#   DEPENDENCY_NAME: github.com/autopilot3/ap3-reference-api-go
+#   VERSION: ${VERSION:-master}
+# steps:
+#   - label: ":buildkite: Generate Build Steps"
+#     command: bksg -c golang-module-update -v "$VERSION"
+#     retry:
+#       automatic: true

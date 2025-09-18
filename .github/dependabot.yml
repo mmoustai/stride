@@ -1,0 +1,27 @@
+---
+
+version: 2
+
+updates:
+  -
+    package-ecosystem: "gomod"
+    
+    # only creates security updates
+    # https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/configuring-dependabot-security-updates#overriding-the-default-behavior-with-a-configuration-file
+    directory: "/"
+    open-pull-requests-limit: 0
+    
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Australia/Sydney"
+    
+    labels:
+      - "backend-engineers"
+
+    groups:
+      go-security-updates:
+        applies-to: "security-updates"
+        patterns:
+          - "*"

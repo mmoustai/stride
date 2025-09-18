@@ -1,0 +1,10 @@
+---
+
+# this file contains commands that run pre-deploy or post-deploy
+
+- command: # the command is in exec format
+    - echo
+    - "Hello Buildkite"
+  env: all # `stg`, `prod` and for both, `all`
+  subenv: true # boolean. set to true if the command can run in subenvs
+  stage: pre # when to run the command. options are `pre` and `post`
